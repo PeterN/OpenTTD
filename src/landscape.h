@@ -78,7 +78,7 @@ inline std::tuple<Slope, int> GetFoundationPixelSlope(TileIndex tile)
  * @return Equivalent coordinate in the 2D view.
  * @see RemapCoords2
  */
-inline Point RemapCoords(int x, int y, int z)
+inline Point RemapCoords(float x, float y, float z)
 {
 	Point pt;
 	pt.x = (y - x) * 2 * ZOOM_BASE;

@@ -1633,7 +1633,7 @@ static bool RoadVehController(RoadVehicle *v)
 	for (RoadVehicle *u = v; u != nullptr; u = u->Next()) {
 		if (u->vehstatus.Test(VehState::Hidden)) continue;
 
-		u->UpdateViewport(false, false);
+		u->UpdateViewport(true, false);
 	}
 
 	/* If movement is blocked, set 'progress' to its maximum, so the roadvehicle does

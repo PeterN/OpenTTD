@@ -8,6 +8,7 @@
 /** @file vehicle.cpp Base implementations of all vehicles. */
 
 #include "stdafx.h"
+#include "direction_func.h"
 #include "error.h"
 #include "roadveh.h"
 #include "ship.h"
@@ -1136,11 +1137,27 @@ static void DoDrawVehicle(const Vehicle *v)
 		if (to != TransparencyOption::Invalid && (IsTransparencySet(to) || IsInvisibilitySet(to))) return;
 	}
 
+	float x = v->x_pos;
+	float y = v->y_pos;
+	float z = v->z_pos;
+	if (IsValidDirection(v->direction)) {
+		TileIndexDiffC xy = TileIndexDiffCByDir(v->GetMovingDirection());
+		int progress = v->First()->progress;
+		x += xy.x * progress / 256.0;
+		y += xy.y * progress / 256.0;
+
+		if (v->IsGroundVehicle()) {
+			const GroundVehicleFlags &gv_flags = v->GetGroundVehicleFlags();
+			if (gv_flags.Test(GroundVehicleFlag::GoingUp)) z += progress / 256.0;
+			if (gv_flags.Test(GroundVehicleFlag::GoingDown)) z -= progress / 256.0;
+		}
+	}
+
 	StartSpriteCombine();
 	for (uint i = 0; i < v->sprite_cache.sprite_seq.count; ++i) {
 		PaletteID pal2 = v->sprite_cache.sprite_seq.seq[i].pal;
 		if (!pal2 || v->vehstatus.Test(VehState::Crashed)) pal2 = pal;
-		AddSortableSpriteToDraw(v->sprite_cache.sprite_seq.seq[i].sprite, pal2, v->x_pos, v->y_pos, v->z_pos, v->bounds, shadowed);
+		AddSortableSpriteToDraw(v->sprite_cache.sprite_seq.seq[i].sprite, pal2, x, y, z, v->bounds, shadowed);
 	}
 	EndSpriteCombine();
 }

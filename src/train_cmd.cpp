@@ -4174,7 +4174,7 @@ static bool TrainLocoHandler(Train *consist, bool mode)
 	for (Train *u = consist; u != nullptr; u = u->Next()) {
 		if (u->vehstatus.Test(VehState::Hidden)) continue;
 
-		u->UpdateViewport(false, false);
+		u->UpdateViewport(true, false);
 	}
 
 	if (consist->progress == 0) consist->progress = j; // Save unused spd for next time, if TrainController didn't set progress
